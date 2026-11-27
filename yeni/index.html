@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Eryapı Konutları · Bursa Eryapı Grup</title>
+<meta name="description" content="Bursa'da, çam ormanının yanında A, B ve C bloklardan oluşan konut projesi: 1+1 ve 2+1 daireler, zemin katta dükkanlar.">
+<meta name="theme-color" content="#06301F">
+<link rel="icon" href="medya/logo-monogram-acik.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kagit: "#FBFBF8", sis: "#EAF0EB", zumrut: "#06301F", cam: "#2C5A45",
+          altin: "#BC8650", "altin-acik": "#EBD7BC", gok: "#DCE9EF", ikincil: "#4A5A52",
+        },
+        fontFamily: { ekran: ["Gloock", "Georgia", "serif"], govde: ["Onest", "system-ui", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    --kagit: #FBFBF8; --sis: #EAF0EB; --zumrut: #06301F; --cam: #2C5A45; --altin: #BC8650;
+    --altin-acik: #EBD7BC; --gok: #DCE9EF; --ikincil: #4A5A52;
+    --yay: cubic-bezier(.16, 1, .3, 1);
+    --golge-1: 0 1px 2px rgba(6, 48, 31, .06), 0 4px 12px rgba(6, 48, 31, .05);
+    --golge-2: 0 2px 4px rgba(6, 48, 31, .05), 0 12px 28px rgba(6, 48, 31, .08), 0 32px 64px -24px rgba(6, 48, 31, .18);
+    --golge-3: 0 4px 10px rgba(6, 48, 31, .08), 0 24px 48px rgba(6, 48, 31, .12), 0 60px 120px -40px rgba(6, 48, 31, .30);
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  section[id] { scroll-margin-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--kagit); color: var(--zumrut); font-family: Onest, system-ui, sans-serif; font-size: 17px; line-height: 1.7; }
+  .ekran { font-family: Gloock, Georgia, serif; font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
+  .rakam { font-variant-numeric: tabular-nums lining-nums; }
+  ::selection { background: var(--altin-acik); color: var(--zumrut); }
+  img, video { display: block; max-width: 100%; }
+
+  /* odak ve düğmeler */
+  :where(a, button, input, summary):focus-visible { outline: 2px solid var(--altin); outline-offset: 3px; border-radius: 6px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: 0 1.5rem;
+         border-radius: 999px; font-weight: 600; font-size: 1rem; line-height: 1; white-space: nowrap;
+         transition: transform .5s var(--yay), opacity .3s ease; will-change: transform; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn-altin { background: var(--altin); color: #fff; box-shadow: 0 1px 2px rgba(134, 89, 47, .3), 0 10px 24px -8px rgba(188, 134, 80, .55); }
+  .btn-zumrut { background: var(--zumrut); color: #fff; box-shadow: var(--golge-2); }
+  .btn-cam { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+  .btn-cam:hover { background: rgba(255, 255, 255, .2); }
+  .btn-cizgi { color: var(--zumrut); box-shadow: inset 0 0 0 1.5px rgba(6, 48, 31, .25); background: #fff; }
+  .btn-cizgi:hover { box-shadow: inset 0 0 0 1.5px var(--zumrut), var(--golge-1); }
+  .bag { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(188, 134, 80, .7);
+         transition: opacity .25s ease; }
+  .bag:hover { opacity: .75; }
+  .bag:active { opacity: .55; }
+
+  /* üst çubuk */
+  .ust { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: transform .5s var(--yay); }
+  .ust__zemin { position: absolute; inset: 0; background: rgba(251, 251, 248, .88); backdrop-filter: blur(14px) saturate(1.4);
+                -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(6, 48, 31, .08), 0 8px 24px -12px rgba(6, 48, 31, .12);
+                opacity: 0; transition: opacity .4s ease; }
+  .ust.dolu .ust__zemin { opacity: 1; }
+  .ust .logo-koyu { opacity: 0; } .ust .logo-beyaz { opacity: 1; }
+  .ust.dolu .logo-koyu { opacity: 1; } .ust.dolu .logo-beyaz { opacity: 0; }
+  .ust .logo-koyu, .ust .logo-beyaz { transition: opacity .4s ease; }
+  .ust__link { color: #fff; transition: opacity .25s ease; }
+  .ust.dolu .ust__link { color: var(--zumrut); }
+  .ust__link:hover { opacity: .7; } .ust__link:active { opacity: .5; }
+  .ust .btn-tel { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); backdrop-filter: blur(8px); }
+  .ust.dolu .btn-tel { background: var(--zumrut); color: #fff; box-shadow: var(--golge-1); }
+
+  /* açılış */
+  .acilis { position: relative; min-height: 100svh; color: #fff; overflow: hidden; background: var(--zumrut); }
+  .acilis video, .acilis .acilis__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .acilis__ton { position: absolute; inset: 0; background: var(--cam); mix-blend-mode: multiply; opacity: .28; }
+  .acilis__karartma { position: absolute; inset: 0;
+    background: radial-gradient(120% 80% at 0% 100%, rgba(3, 26, 17, .78) 0%, rgba(3, 26, 17, .35) 45%, rgba(3, 26, 17, 0) 70%),
+                linear-gradient(to top, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, 0) 45%),
+                linear-gradient(to bottom, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%); }
+  .giris > * { opacity: 0; transform: translateY(28px); animation: giris 1.1s var(--yay) forwards; }
+  .giris > *:nth-child(2) { animation-delay: .12s; } .giris > *:nth-child(3) { animation-delay: .24s; } .giris > *:nth-child(4) { animation-delay: .36s; }
+  @keyframes giris { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .giris > * { animation: none; opacity: 1; transform: none; } }
+
+  /* bugün / yarın */
+  .donusum { position: relative; height: 270vh; background: var(--kagit); }
+  .donusum__sahne { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: clamp(14px, 2.4vh, 24px);
+                    padding: calc(76px + 2vh) 0 3vh; }
+  .cerceve { position: relative; margin: 0 auto; height: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden;
+             box-shadow: var(--golge-3); background: var(--sis); }
+  .cerceve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cerceve .yarin { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+  .cizgi { position: absolute; top: 0; bottom: 0; left: var(--p, 0%); width: 2px; margin-left: -1px; background: #fff;
+           box-shadow: 0 0 0 1px rgba(6, 48, 31, .15), 0 0 24px rgba(0, 0, 0, .35); pointer-events: none; }
+  .tutamac { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: #fff;
+             display: grid; place-items: center; color: var(--zumrut); box-shadow: var(--golge-2); }
+  .etiket-foto { position: absolute; top: 16px; padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; font-weight: 600; line-height: 1.2;
+                 backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity .3s ease; pointer-events: none; }
+  .etiket-foto small { display: block; font-weight: 400; font-size: .78rem; opacity: .85; }
+  .etiket-bugun { right: 16px; background: rgba(6, 48, 31, .62); color: #fff; text-align: right; }
+  .etiket-yarin { left: 16px; background: rgba(255, 255, 255, .82); color: var(--zumrut); }
+  .kaydirici { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; cursor: pointer;
+               background: linear-gradient(to right, var(--altin) 0 var(--p, 0%), rgba(6, 48, 31, .12) var(--p, 0%) 100%); }
+  .kaydirici::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 999px; background: #fff;
+               box-shadow: 0 0 0 2px var(--altin), var(--golge-1); transition: transform .3s var(--yay); }
+  .kaydirici::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  .kaydirici:active::-webkit-slider-thumb { transform: scale(.94); }
+  .kaydirici::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--altin), var(--golge-1); }
+  @media (max-width: 767px) {
+    .donusum { height: 230vh; }
+    .cerceve { height: auto; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; }
+    .donusum__sahne { grid-template-rows: auto auto auto; align-content: center; }
+  }
+
+  /* katlar şeması */
+  .kat { display: grid; grid-template-columns: 4.5rem 1fr; align-items: stretch; }
+  .kat__kot { font-size: .85rem; color: var(--ikincil); padding-top: .9rem; }
+  .kat__blok { border-radius: 10px; padding: .85rem 1rem; background: #fff; box-shadow: var(--golge-1); margin-bottom: 6px; }
+  .kat--dukkan .kat__blok { background: var(--zumrut); color: #fff; }
+  .kat--cati .kat__blok { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(6, 48, 31, .18); }
+
+  /* yaşayan görseller */
+  .klip { position: relative; overflow: hidden; border-radius: 20px; background: var(--sis); box-shadow: var(--golge-2); isolation: isolate; }
+  .klip > video, .klip > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+  .klip__ton { position: absolute; inset: 0; z-index: 1; background: var(--altin); mix-blend-mode: multiply; opacity: .06; pointer-events: none; }
+  .klip__alt { position: absolute; inset: auto 0 0 0; z-index: 1; height: 45%; background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; }
+  .klip figcaption { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 16px; color: #fff; font-weight: 500; line-height: 1.35; }
+  .klip figcaption span { display: block; font-size: .82rem; font-weight: 400; opacity: .85; }
+  .canli { display: inline-flex; align-items: center; gap: .4rem; position: absolute; z-index: 2; top: 14px; left: 14px; padding: .3rem .7rem; border-radius: 999px;
+           font-size: .78rem; font-weight: 600; background: rgba(255, 255, 255, .9); color: var(--zumrut); }
+  .canli i { width: 7px; height: 7px; border-radius: 999px; background: var(--altin); }
+
+  /* daireler */
+  .sekme { position: relative; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 600; color: var(--ikincil);
+           transition: transform .4s var(--yay), opacity .2s ease; }
+  .sekme:hover { opacity: .75; }
+  .sekme:active { transform: scale(.96); }
+  .sekme[aria-selected="true"] { background: var(--zumrut); color: #fff; box-shadow: var(--golge-1); }
+  .sekme[aria-selected="true"]:hover { opacity: 1; }
+  .plan { background: #fff; border-radius: 22px; box-shadow: var(--golge-2); padding: clamp(16px, 3vw, 32px); }
+  .oda { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid rgba(6, 48, 31, .1); }
+  .kucuk-foto { position: relative; flex: 0 0 auto; width: min(68vw, 300px); aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+                box-shadow: var(--golge-1); scroll-snap-align: start; transition: transform .5s var(--yay); }
+  .kucuk-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .kucuk-foto:hover { transform: translateY(-3px); }
+  .kucuk-foto:active { transform: scale(.98); }
+  .kucuk-foto span { position: absolute; left: 12px; bottom: 10px; color: #fff; font-size: .9rem; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+  .kucuk-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
+  .kucuk-foto span { z-index: 1; }
+  .serit { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; scrollbar-width: thin; }
+
+  /* film */
+  .film { position: relative; background: var(--zumrut); color: #fff; overflow: hidden; isolation: isolate; }
+  .film::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(60% 70% at 85% 10%, rgba(188, 134, 80, .28), rgba(188, 134, 80, 0) 70%),
+                radial-gradient(50% 60% at 5% 90%, rgba(44, 90, 69, .9), rgba(44, 90, 69, 0) 70%); }
+  .doku { position: absolute; inset: 0; z-index: -1; opacity: .18; mix-blend-mode: overlay; pointer-events: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .oynatici { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08); background: #000; }
+
+  /* firma */
+  .belge { background: #fff; border-radius: 22px; box-shadow: var(--golge-2); }
+  .belge dt { font-size: .85rem; color: var(--ikincil); }
+  .belge dd { font-weight: 500; }
+
+  /* ışık kutusu */
+  dialog.isik { padding: 0; border: 0; background: transparent; max-width: min(1400px, 94vw); max-height: 92vh; }
+  dialog.isik::backdrop { background: rgba(3, 26, 17, .88); backdrop-filter: blur(4px); }
+  dialog.isik img { max-height: 86vh; width: auto; border-radius: 14px; }
+  dialog.isik button { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 999px; background: #fff; color: var(--zumrut);
+                       display: grid; place-items: center; box-shadow: var(--golge-2); transition: transform .4s var(--yay); }
+  dialog.isik button:hover { transform: rotate(90deg); }
+  dialog.isik button:active { transform: scale(.92); }
+
+  .wp { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; width: 58px; height: 58px; border-radius: 999px;
+        display: grid; place-items: center; background: #1F8F5A; color: #fff;
+        box-shadow: 0 2px 6px rgba(15, 80, 50, .35), 0 14px 30px -8px rgba(15, 80, 50, .55); transition: transform .5s var(--yay); }
+  .wp:hover { transform: translateY(-3px) scale(1.04); }
+  .wp:active { transform: scale(.94); }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="ust" data-ust>
+  <div class="ust__zemin"></div>
+  <div class="relative mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+    <a href="#" class="relative block h-9 w-[150px] sm:w-[170px]" aria-label="Bursa Eryapı Grup, sayfa başı">
+      <img class="logo-beyaz absolute inset-0 h-full w-auto" src="medya/logo-yatay-koyu.svg" alt="" width="170" height="36">
+      <img class="logo-koyu absolute inset-0 h-full w-auto" src="medya/logo-yatay-acik.svg" alt="Bursa Eryapı Grup" width="170" height="36">
+    </a>
+    <nav class="hidden items-center gap-8 text-[15px] font-medium lg:flex" aria-label="Sayfa bölümleri">
+      <a class="ust__link" href="#proje">Proje</a>
+      <a class="ust__link" href="#daireler">Daireler</a>
+      <a class="ust__link" href="#film">Film</a>
+      <a class="ust__link" href="#konum">Konum</a>
+      <a class="ust__link" href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-tel rakam !min-h-[44px] !px-4 text-[15px]" href="tel:+905437357071">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span class="hidden sm:inline">0543 735 70 71</span><span class="sm:hidden">Arayın</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- AÇILIŞ: gerçek drone çekimi -->
+  <section class="acilis" aria-labelledby="ana-baslik">
+    <img class="acilis__poster" src="medya/acilis-poster.jpg" alt="" aria-hidden="true">
+    <video data-acilis muted playsinline loop preload="metadata" poster="medya/acilis-poster.jpg" aria-hidden="true">
+      <source data-src-buyuk="medya/acilis-1080.mp4" data-src-kucuk="medya/acilis-720.mp4" type="video/mp4">
+    </video>
+    <div class="acilis__ton"></div>
+    <div class="acilis__karartma"></div>
+    <div class="relative mx-auto flex min-h-[100svh] max-w-[1320px] flex-col justify-end px-4 pb-16 pt-32 sm:px-6 sm:pb-20 lg:px-10 lg:pb-24">
+      <div class="giris max-w-[62rem]">
+        <p class="mb-5 text-[15px] font-medium text-white/85">Bursa'da üç bloklu konut projesi</p>
+        <h1 id="ana-baslik" class="ekran text-[clamp(3rem,6.6vw,6.2rem)]">Ormanın kıyısında<br class="hidden sm:block"> yeni evler.</h1>
+        <p class="mt-6 max-w-[34rem] text-[clamp(1.05rem,1.4vw,1.2rem)] text-white/90">A, B ve C bloklarda 1+1 ve 2+1 daireler; A blokun zemin katında cadde cephesine açılan dükkanlar.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-altin" href="#daireler">Daireleri inceleyin</a>
+          <a class="btn btn-cam" href="#film">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            Tanıtım filmini izleyin
+          </a>
+        </div>
+      </div>
+      <p class="absolute bottom-5 left-4 text-[13px] text-white/75 sm:left-auto sm:right-24 lg:right-28">Gerçek drone çekimi</p>
+    </div>
+  </section>
+
+  <!-- BUGÜN / YARIN -->
+  <section class="donusum" id="proje" data-donusum aria-labelledby="donusum-baslik">
+    <div class="donusum__sahne mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+        <h2 id="donusum-baslik" class="ekran text-[clamp(2.1rem,4.4vw,3.9rem)]">Bugün bir arsa,<br class="hidden sm:block"> yarın yeni yuvanız.</h2>
+        <p class="max-w-[24rem] text-[15.5px] text-ikincil">Sayfayı kaydırdıkça bölgenin bugünkü drone görüntüsü, aynı açıdan proje görseline dönüşür.</p>
+      </div>
+      <div class="flex min-h-0 items-center justify-center">
+        <div class="cerceve" data-cerceve>
+          <img src="medya/bugun-1600.webp" srcset="medya/bugun-960.webp 960w, medya/bugun-1600.webp 1600w, medya/bugun-1920.webp 1920w"
+               sizes="(min-width: 1320px) 1240px, 100vw" alt="Bölgenin bugünkü görünümü: boş arsa ve çevresindeki yapılar, drone çekimi" loading="lazy">
+          <img class="yarin" src="medya/yarin-1600.webp" srcset="medya/yarin-960.webp 960w, medya/yarin-1600.webp 1600w, medya/yarin-2560.webp 2560w"
+               sizes="(min-width: 1320px) 1240px, 100vw" alt="Projenin tepeden görünümü: üç blok, ortak avlu ve otopark (proje görseli)" loading="lazy">
+          <div class="cizgi"><span class="tutamac" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+          </span></div>
+          <p class="etiket-foto etiket-yarin" data-etiket-yarin>Yarın<small>Proje görseli, temsilidir</small></p>
+          <p class="etiket-foto etiket-bugun" data-etiket-bugun>Bugün<small>Drone çekimi</small></p>
+        </div>
+      </div>
+      <div class="mx-auto flex w-full max-w-[640px] items-center gap-4 text-[14px] font-semibold">
+        <span>Bugün</span>
+        <input class="kaydirici" data-kaydirici type="range" min="0" max="100" value="0" step="0.1" aria-label="Bugün ile proje görseli arasında geçiş">
+        <span>Yarın</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJE KÜNYESİ -->
+  <section class="relative bg-sis py-24 sm:py-32" aria-labelledby="kunye-baslik">
+    <div class="mx-auto grid max-w-[1320px] gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
+      <div class="lg:col-span-5">
+        <h2 id="kunye-baslik" class="ekran text-[clamp(2.1rem,4vw,3.6rem)]">Üç blok, ortak bir avlu.</h2>
+        <p class="mt-6 max-w-[34rem] text-ikincil">Bloklar; oyun alanı, pergolalı oturma alanları ve yürüyüş yollarıyla düzenlenmiş ortak bir avlunun etrafında yer alıyor. A blokun cadde cephesinde dükkanlar, B blokun bodrum katında kapalı otopark bulunuyor.</p>
+        <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6">
+          <div><dt class="text-[14px] text-ikincil">Bloklar</dt><dd class="mt-1 font-semibold">A, B ve C blok</dd></div>
+          <div><dt class="text-[14px] text-ikincil">Daire tipleri</dt><dd class="mt-1 font-semibold">1+1 ve 2+1</dd></div>
+          <div><dt class="text-[14px] text-ikincil">B ve C blok</dt><dd class="mt-1 font-semibold">Bodrum, zemin ve 3 kat</dd></div>
+          <div><dt class="text-[14px] text-ikincil">Otopark</dt><dd class="mt-1 font-semibold">Kapalı ve açık</dd></div>
+          <div><dt class="text-[14px] text-ikincil">Ortak alanlar</dt><dd class="mt-1 font-semibold">Avlu, oyun alanı, pergola</dd></div>
+          <div><dt class="text-[14px] text-ikincil">Cephe</dt><dd class="mt-1 font-semibold">Sıva ve ahşap kaplama</dd></div>
+        </dl>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-[1fr_15rem] lg:col-span-7 lg:grid-cols-[1fr_16rem]">
+        <figure class="klip aspect-[4/5] sm:aspect-auto">
+          <img src="medya/cadde-guney-1600.webp" srcset="medya/cadde-guney-960.webp 960w, medya/cadde-guney-1600.webp 1600w" sizes="(min-width: 1024px) 40vw, 100vw"
+               alt="A blok cadde cephesi, zemin katta dükkanlar (proje görseli)" loading="lazy" class="absolute inset-0">
+          <div class="klip__ton"></div><div class="klip__alt"></div>
+          <figcaption>A blok, cadde cephesi<span>Proje görseli</span></figcaption>
+        </figure>
+        <div aria-labelledby="kat-baslik">
+          <h3 id="kat-baslik" class="mb-4 text-[15px] font-semibold">A blok, kat kat</h3>
+          <div class="rakam text-[15px]">
+            <div class="kat kat--cati"><span class="kat__kot">+13,00</span><div class="kat__blok">Saçak ve çatı</div></div>
+            <div class="kat"><span class="kat__kot">+10,05</span><div class="kat__blok">3. kat, daireler</div></div>
+            <div class="kat"><span class="kat__kot">+7,10</span><div class="kat__blok">2. kat, daireler</div></div>
+            <div class="kat"><span class="kat__kot">+4,15</span><div class="kat__blok">1. kat, daireler</div></div>
+            <div class="kat kat--dukkan"><span class="kat__kot">+0,40</span><div class="kat__blok">Zemin kat, dükkanlar</div></div>
+          </div>
+          <p class="mt-4 text-[13.5px] leading-relaxed text-ikincil">Kotlar metre cinsinden, A blok ön cephe çiziminden alınmıştır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YAŞAYAN GÖRSELLER -->
+  <section class="py-24 sm:py-32" aria-labelledby="gorsel-baslik">
+    <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <h2 id="gorsel-baslik" class="ekran max-w-[44rem] text-[clamp(2.1rem,4vw,3.6rem)]">Sokaktan avluya, projenin her köşesi.</h2>
+        <p class="max-w-[22rem] text-[15.5px] text-ikincil">Proje görselleri hareketlendirildi; bina, cephe ve yerleşim değiştirilmedi.</p>
+      </div>
+      <figure class="klip aspect-[4/5] sm:aspect-[16/9]">
+        <video data-klip muted playsinline loop preload="none" poster="medya/cadde-guney-1600.webp" aria-label="A blok cadde cephesi, hareketlendirilmiş proje görseli">
+          <source src="medya/klip-cadde_guney.mp4" type="video/mp4">
+        </video>
+        <span class="canli"><i></i>Hareketli görsel</span>
+        <div class="klip__ton"></div><div class="klip__alt"></div>
+        <figcaption class="text-[1.15rem]">Cadde cephesi ve dükkanlar<span>A blok, güney yönü</span></figcaption>
+      </figure>
+      <div class="mt-6 grid gap-6 md:grid-cols-12">
+        <figure class="klip aspect-[4/3] md:col-span-7">
+          <video data-klip muted playsinline loop preload="none" poster="medya/bahce-1600.webp" aria-label="Ortak avlu, hareketlendirilmiş proje görseli">
+            <source src="medya/klip-bahce.mp4" type="video/mp4">
+          </video>
+          <div class="klip__ton"></div><div class="klip__alt"></div>
+          <figcaption>Ortak avlu<span>Oyun alanı, pergola ve yürüyüş yolları</span></figcaption>
+        </figure>
+        <figure class="klip aspect-[4/3] md:col-span-5 md:aspect-auto">
+          <video data-klip muted playsinline loop preload="none" poster="medya/cadde-kuzey-1600.webp" aria-label="A blok kuzey cephesi, hareketlendirilmiş proje görseli">
+            <source src="medya/klip-cadde_kuzey.mp4" type="video/mp4">
+          </video>
+          <div class="klip__ton"></div><div class="klip__alt"></div>
+          <figcaption>Site girişi<span>A blok, kuzey yönü</span></figcaption>
+        </figure>
+        <figure class="klip aspect-[4/3] md:col-span-12 md:aspect-[21/9]">
+          <video data-klip muted playsinline loop preload="none" poster="medya/kusbakisi-guney-1600.webp" aria-label="Projenin güneyden kuşbakışı görünümü, hareketlendirilmiş proje görseli">
+            <source src="medya/klip-kusbakisi.mp4" type="video/mp4">
+          </video>
+          <div class="klip__ton"></div><div class="klip__alt"></div>
+          <figcaption>Fitness salonu ve açık otopark<span>Kuşbakışı, güney yönü</span></figcaption>
+        </figure>
+      </div>
+      <p class="mt-6 text-[13.5px] text-ikincil">Görseller temsilidir; uygulama projesine göre değişiklik gösterebilir.</p>
+    </div>
+  </section>
+
+  <!-- DAİRELER -->
+  <section id="daireler" class="bg-sis py-24 sm:py-32" aria-labelledby="daire-baslik">
+    <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 id="daire-baslik" class="ekran text-[clamp(2.1rem,4vw,3.6rem)]">Daireler</h2>
+        <div class="inline-flex rounded-full bg-white p-1.5 shadow-[0_1px_2px_rgba(6,48,31,.06),0_6px_18px_rgba(6,48,31,.07)]" role="tablist" aria-label="Daire tipi">
+          <button class="sekme" role="tab" id="sekme-11" aria-selected="true" aria-controls="panel-11" data-sekme="11">1+1</button>
+          <button class="sekme" role="tab" id="sekme-21" aria-selected="false" aria-controls="panel-21" data-sekme="21" tabindex="-1">2+1</button>
+        </div>
+      </div>
+
+      <div id="panel-11" role="tabpanel" aria-labelledby="sekme-11" class="mt-10" data-panel="11">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="plan lg:col-span-7">
+            <img src="medya/d11-plan-1600.webp" srcset="medya/d11-plan-1024.webp 1024w, medya/d11-plan-1600.webp 1600w" sizes="(min-width: 1024px) 55vw, 100vw"
+                 alt="1+1 daire mobilyalı kat planı" loading="lazy" class="mx-auto w-full">
+          </div>
+          <div class="lg:col-span-5">
+            <p class="ekran rakam text-[clamp(3.2rem,6vw,5rem)]">48,75 m²</p>
+            <p class="mt-1 text-[15px] text-ikincil">Net kullanım alanı</p>
+            <p class="mt-6 max-w-[30rem]">Salon ve mutfak tek, ferah bir yaşam alanında birleşir. Ayrı yatak odası, banyo, antre ve balkonla küçük ama eksiksiz bir ev.</p>
+            <div class="rakam mt-7">
+              <div class="oda"><span>Salon ve mutfak</span><span class="font-semibold">21,20 m²</span></div>
+              <div class="oda"><span>Yatak odası</span><span class="font-semibold">12,30 m²</span></div>
+              <div class="oda"><span>Balkon</span><span class="font-semibold">5,15 m²</span></div>
+              <div class="oda"><span>Banyo</span><span class="font-semibold">5,05 m²</span></div>
+              <div class="oda"><span>Antre</span><span class="font-semibold">5,05 m²</span></div>
+            </div>
+            <a class="btn btn-zumrut mt-8" href="#iletisim">Bu daire için bilgi alın</a>
+          </div>
+        </div>
+        <div class="serit mt-10" aria-label="1+1 iç mekan görselleri">
+          <button class="kucuk-foto" data-buyut="medya/d11-salon-1600.webp"><img src="medya/d11-salon-1024.webp" alt="1+1 salon" loading="lazy"><span>Salon</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d11-mutfak-1600.webp"><img src="medya/d11-mutfak-1024.webp" alt="1+1 mutfak" loading="lazy"><span>Mutfak</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d11-yatak-1600.webp"><img src="medya/d11-yatak-1024.webp" alt="1+1 yatak odası" loading="lazy"><span>Yatak odası</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d11-banyo-1600.webp"><img src="medya/d11-banyo-1024.webp" alt="1+1 banyo" loading="lazy"><span>Banyo</span></button>
+        </div>
+      </div>
+
+      <div id="panel-21" role="tabpanel" aria-labelledby="sekme-21" class="mt-10" data-panel="21" hidden>
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="plan lg:col-span-7">
+            <img src="medya/d21-plan-1600.webp" srcset="medya/d21-plan-1024.webp 1024w, medya/d21-plan-1600.webp 1600w" sizes="(min-width: 1024px) 55vw, 100vw"
+                 alt="2+1 daire mobilyalı kat planı" loading="lazy" class="mx-auto w-full">
+          </div>
+          <div class="lg:col-span-5">
+            <p class="ekran text-[clamp(3.2rem,6vw,5rem)]">2+1</p>
+            <p class="mt-1 text-[15px] text-ikincil">Net alan bilgisi satış ofisinden verilir</p>
+            <p class="mt-6 max-w-[30rem]">Geniş salon, ayrı mutfak ve iki yatak odası. Aileler için düşünülmüş, günlük hayatı kolaylaştıran bir yerleşim.</p>
+            <div class="mt-7">
+              <div class="oda"><span>Salon</span><span class="text-ikincil">Ayrı</span></div>
+              <div class="oda"><span>Mutfak</span><span class="text-ikincil">Ayrı</span></div>
+              <div class="oda"><span>Yatak odası</span><span class="text-ikincil">2 adet</span></div>
+              <div class="oda"><span>Banyo, antre, balkon</span><span class="text-ikincil">Var</span></div>
+            </div>
+            <a class="btn btn-zumrut mt-8" href="#iletisim">Bu daire için bilgi alın</a>
+          </div>
+        </div>
+        <div class="serit mt-10" aria-label="2+1 iç mekan görselleri">
+          <button class="kucuk-foto" data-buyut="medya/d21-salon-1600.webp"><img src="medya/d21-salon-1024.webp" alt="2+1 salon" loading="lazy"><span>Salon</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d21-yemek-1600.webp"><img src="medya/d21-yemek-1024.webp" alt="2+1 yemek alanı" loading="lazy"><span>Yemek alanı</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d21-mutfak-1600.webp"><img src="medya/d21-mutfak-1024.webp" alt="2+1 mutfak" loading="lazy"><span>Mutfak</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d21-yatak-1600.webp"><img src="medya/d21-yatak-1024.webp" alt="2+1 yatak odası" loading="lazy"><span>Yatak odası</span></button>
+          <button class="kucuk-foto" data-buyut="medya/d21-calisma-1600.webp"><img src="medya/d21-calisma-1024.webp" alt="2+1 çalışma odası" loading="lazy"><span>Çalışma odası</span></button>
+        </div>
+      </div>
+      <p class="mt-4 text-[13.5px] text-ikincil">İç mekan görselleri temsilidir; mobilya ve dekorasyon teslim kapsamında değildir.</p>
+    </div>
+  </section>
+
+  <!-- FİLM -->
+  <section id="film" class="film py-24 sm:py-32" aria-labelledby="film-baslik">
+    <div class="doku"></div>
+    <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <h2 id="film-baslik" class="ekran text-[clamp(2.1rem,4vw,3.6rem)]">Projeyi 32 saniyede izleyin.</h2>
+        <p class="max-w-[24rem] text-[15.5px] text-white/75">Ormandan arsaya, arsadan bloklara: drone çekimleri ve proje görselleriyle hazırlanan tanıtım filmi.</p>
+      </div>
+      <div class="oynatici mx-auto max-w-[1100px]">
+        <video data-film controls playsinline preload="none" poster="medya/film-poster.jpg" class="aspect-video w-full" aria-label="Eryapı Konutları tanıtım filmi">
+          <source data-src-yatay="medya/film-16x9.mp4" data-src-dikey="medya/film-9x16.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONUM -->
+  <section id="konum" class="relative overflow-hidden bg-gok py-24 sm:py-32" aria-labelledby="konum-baslik">
+    <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
+      <div class="lg:col-span-5">
+        <h2 id="konum-baslik" class="ekran text-[clamp(2.1rem,4vw,3.6rem)]">Yeşilin içinde, gelişen bir bölgede.</h2>
+        <p class="mt-6 max-w-[32rem] text-ikincil">Proje, çam ormanının hemen yanında, yeni yapılaşmanın sürdüğü bir bölgede yer alıyor. Açık konum, ulaşım ve yerinde ziyaret için satış ofisimizden bilgi alın.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-zumrut" href="#iletisim">Ziyaret planlayın</a>
+        </div>
+      </div>
+      <figure class="klip aspect-[4/3] lg:col-span-7">
+        <img src="medya/konum-1600.webp" srcset="medya/konum-960.webp 960w, medya/konum-1600.webp 1600w, medya/konum-2560.webp 2560w" sizes="(min-width: 1024px) 58vw, 100vw"
+             alt="Bölgenin drone ile çekilmiş geniş görünümü: yeni yapılar, ormanlık alanlar ve uzakta dağlar" loading="lazy" class="absolute inset-0">
+        <div class="klip__ton"></div><div class="klip__alt"></div>
+        <figcaption>Bölgeden görünüm<span>Gerçek drone çekimi</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FİRMA -->
+  <section class="py-24 sm:py-32" aria-labelledby="firma-baslik">
+    <div class="mx-auto grid max-w-[1320px] gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
+      <div class="lg:col-span-5">
+        <img src="medya/logo-dikey-acik.svg" alt="" width="140" height="106" class="mb-8 h-24 w-auto" loading="lazy">
+        <h2 id="firma-baslik" class="ekran text-[clamp(2.1rem,4vw,3.6rem)]">Kimle çalıştığınızı bilin.</h2>
+        <p class="mt-6 max-w-[30rem] text-ikincil">Bursa Eryapı Grup, Bursa'da kayıtlı bir limited şirkettir. Resmî bilgilerimizi açıkça paylaşıyoruz; ofisimizde sizi ağırlamaktan memnuniyet duyarız.</p>
+      </div>
+      <dl class="belge grid gap-x-10 gap-y-7 p-7 sm:grid-cols-2 sm:p-10 lg:col-span-7">
+        <div class="sm:col-span-2"><dt>Ticaret unvanı</dt><dd class="mt-1">BURSA ERYAPI GRUP İNŞAAT GAYRİMENKUL MOBİLYA GIDA TİCARET VE SANAYİ LİMİTED ŞİRKETİ</dd></div>
+        <div><dt>Vergi dairesi</dt><dd class="mt-1">Çekirge</dd></div>
+        <div><dt>Vergi kimlik no</dt><dd class="mt-1">1911427075</dd></div>
+        <div><dt>Ticaret sicil no</dt><dd class="mt-1">136739</dd></div>
+        <div><dt>Kuruluş</dt><dd class="mt-1">19.12.2025</dd></div>
+        <div class="sm:col-span-2"><dt>Faaliyet</dt><dd class="mt-1">İkamet amaçlı binaların inşaatı</dd></div>
+        <div class="sm:col-span-2"><dt>Ofis</dt><dd class="mt-1">Üçevler Mah. Durgun Sk. No: 50 İç Kapı No: 1, Nilüfer / Bursa</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" class="relative overflow-hidden bg-zumrut py-24 text-white sm:py-32" aria-labelledby="iletisim-baslik">
+    <div class="doku"></div>
+    <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(188,134,80,.35),rgba(188,134,80,0)_70%)]"></div>
+    <div class="relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <h2 id="iletisim-baslik" class="text-[clamp(1.1rem,1.6vw,1.3rem)] font-medium text-white/80">Planlar, kat seçenekleri ve satış koşulları için arayın</h2>
+      <a class="ekran rakam mt-4 block w-fit text-[clamp(2.9rem,9vw,8rem)] transition-opacity duration-300 hover:opacity-80 active:opacity-60" href="tel:+905437357071">0543 735 70 71</a>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a class="btn btn-altin" href="tel:+905437357071">Hemen arayın</a>
+        <a class="btn btn-cam" href="https://wa.me/905437357071" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a class="btn btn-cam" href="mailto:info@bursaeryapi.com.tr">E-posta gönderin</a>
+      </div>
+      <div class="mt-16 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-3">
+        <div><p class="text-[14px] text-white/65">Ofis</p><p class="mt-1">Üçevler Mah. Durgun Sk. No: 50<br>Nilüfer / Bursa</p>
+          <a class="bag mt-2 inline-block text-[15px] text-white" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9C%C3%A7evler%20Mah.%20Durgun%20Sk.%20No%3A%2050%20Nil%C3%BCfer%20Bursa" target="_blank" rel="noopener">Haritada açın</a></div>
+        <div><p class="text-[14px] text-white/65">E-posta</p><p class="mt-1"><a class="bag text-white" href="mailto:info@bursaeryapi.com.tr">info@bursaeryapi.com.tr</a></p></div>
+        <div><p class="text-[14px] text-white/65">Web</p><p class="mt-1">bursaeryapi.com.tr</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-[#04241A] py-10 text-[13.5px] text-white/60">
+  <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+    <p>© 2026 Bursa Eryapı Grup</p>
+    <p>Görseller temsilidir; uygulama projesine göre değişiklik gösterebilir.</p>
+  </div>
+</footer>
+
+<a class="wp" href="https://wa.me/905437357071" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg>
+</a>
+
+<dialog class="isik" data-isik aria-label="Görsel büyütme">
+  <img src="" alt="" data-isik-resim>
+  <button type="button" data-isik-kapat aria-label="Kapat">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</dialog>
+
+<script>
+(() => {
+  const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const kucukEkran = matchMedia("(max-width: 767px)").matches;
+
+  // Üst çubuk: açılışı geçince dolu zemin
+  const ust = document.querySelector("[data-ust]");
+  const acilis = document.querySelector(".acilis");
+  new IntersectionObserver(([g]) => ust.classList.toggle("dolu", !g.isIntersecting), { rootMargin: "-76px 0px 0px 0px" }).observe(acilis);
+
+  // Açılış videosu: ekran boyuna göre kaynak, azaltılmış harekette yalnız görsel
+  const av = document.querySelector("[data-acilis]");
+  if (!azHareket) {
+    const k = av.querySelector("source");
+    k.src = kucukEkran ? k.dataset.srcKucuk : k.dataset.srcBuyuk;
+    av.load();
+    av.play().catch(() => {});
+  }
+
+  // Bugün / yarın: kaydırmaya bağlı geçiş + elle kaydırıcı
+  const don = document.querySelector("[data-donusum]");
+  const cerceve = don.querySelector("[data-cerceve]");
+  const kayd = don.querySelector("[data-kaydirici]");
+  const eY = don.querySelector("[data-etiket-yarin]"), eB = don.querySelector("[data-etiket-bugun]");
+  const uygula = (p) => {
+    const d = p.toFixed(2) + "%";
+    cerceve.style.setProperty("--p", d);
+    kayd.style.setProperty("--p", d);
+    kayd.value = p;
+    eY.style.opacity = p > 12 ? 1 : 0;
+    eB.style.opacity = p < 88 ? 1 : 0;
+  };
+  let bekleyen = false;
+  const kaydirmaIle = () => {
+    bekleyen = false;
+    const r = don.getBoundingClientRect();
+    const yol = r.height - innerHeight;
+    const t = Math.min(1, Math.max(0, -r.top / yol));
+    const p = Math.min(1, Math.max(0, (t - 0.12) / 0.7)) * 100;
+    uygula(p);
+  };
+  addEventListener("scroll", () => { if (!bekleyen) { bekleyen = true; requestAnimationFrame(kaydirmaIle); } }, { passive: true });
+  kayd.addEventListener("input", () => uygula(parseFloat(kayd.value)));
+  kaydirmaIle();
+
+  // Hareketli görseller: yalnız görünürken oynat
+  const klipler = document.querySelectorAll("[data-klip]");
+  if (!azHareket) {
+    const io = new IntersectionObserver((gs) => gs.forEach((g) => {
+      const v = g.target;
+      if (g.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.25 });
+    klipler.forEach((v) => {
+      v.addEventListener("error", () => v.removeAttribute("data-klip"), true);
+      io.observe(v);
+    });
+  }
+
+  // Film: telefonda dikey sürüm
+  const film = document.querySelector("[data-film]");
+  const fk = film.querySelector("source");
+  if (kucukEkran) {
+    fk.src = fk.dataset.srcDikey;
+    film.poster = "medya/film-poster-dikey.jpg";
+    film.classList.remove("aspect-video");
+    film.classList.add("aspect-[9/16]");
+  }
+  else fk.src = fk.dataset.srcYatay;
+  film.load();
+
+  // Daire sekmeleri
+  const sekmeler = [...document.querySelectorAll("[data-sekme]")];
+  const sec = (s, odak) => {
+    sekmeler.forEach((x) => {
+      const aktif = x === s;
+      x.setAttribute("aria-selected", aktif);
+      x.tabIndex = aktif ? 0 : -1;
+      document.querySelector(`[data-panel="${x.dataset.sekme}"]`).hidden = !aktif;
+    });
+    if (odak) s.focus();
+  };
+  sekmeler.forEach((s, i) => {
+    s.addEventListener("click", () => sec(s));
+    s.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        sec(sekmeler[(i + (e.key === "ArrowRight" ? 1 : -1) + sekmeler.length) % sekmeler.length], true);
+      }
+    });
+  });
+
+  // Işık kutusu
+  const isik = document.querySelector("[data-isik]");
+  const isikResim = isik.querySelector("[data-isik-resim]");
+  document.querySelectorAll("[data-buyut]").forEach((b) => b.addEventListener("click", () => {
+    isikResim.src = b.dataset.buyut;
+    isikResim.alt = b.querySelector("img").alt;
+    isik.showModal();
+  }));
+  isik.querySelector("[data-isik-kapat]").addEventListener("click", () => isik.close());
+  isik.addEventListener("click", (e) => { if (e.target === isik) isik.close(); });
+})();
+</script>
+</body>
+</html>
